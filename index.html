@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDSA Antibiotic Duration Reference — Clinical Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f;
+  --bg-2: #161616;
+  --bg-3: #1c1c1c;
+  --bg-card: #141414;
+  --border: #2a2a2a;
+  --border-strong: #3a3a3a;
+  --gold: #c9a84c;
+  --gold-bright: #e0bc5a;
+  --gold-dim: #8a7334;
+  --text: #e8e6e1;
+  --text-dim: #a8a59d;
+  --text-faint: #6f6c66;
+  --danger: #d45c5c;
+  --warn: #e08a3e;
+  --ok: #6fa36c;
+  --info: #6f9bc2;
+  --mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  --serif: 'Libre Baskerville', 'Georgia', serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.55;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at top left, rgba(201, 168, 76, 0.04), transparent 45%),
+    radial-gradient(ellipse at bottom right, rgba(201, 168, 76, 0.025), transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Subtle grain */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 1;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 28px 80px;
+  position: relative;
+  z-index: 2;
+}
+
+/* HEADER */
+header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.brand-mark::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--gold);
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+h1 {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+h1 em {
+  color: var(--gold);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 4px;
+  max-width: 620px;
+  line-height: 1.5;
+}
+
+.meta-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: right;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  padding: 10px 14px;
+  border-left: 2px solid var(--gold-dim);
+}
+
+.meta-panel strong {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* SEARCH */
+.search-section {
+  margin-bottom: 24px;
+}
+
+.search-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--border), transparent);
+}
+
+.search-wrap {
+  position: relative;
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-2);
+  transition: border-color 0.2s;
+}
+
+.search-wrap:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.08);
+}
+
+.search-prefix {
+  padding: 14px 14px 14px 16px;
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 14px;
+  border-right: 1px solid var(--border);
+  user-select: none;
+}
+
+#searchInput {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 15px;
+  padding: 14px 14px;
+  letter-spacing: 0.01em;
+}
+
+#searchInput::placeholder {
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+.search-hint {
+  font-size: 10px;
+  color: var(--text-faint);
+  margin-top: 6px;
+  letter-spacing: 0.08em;
+}
+
+/* QUICK FILTERS */
+.filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.filter-chip:hover {
+  border-color: var(--gold-dim);
+  color: var(--gold);
+}
+
+.filter-chip.active {
+  background: var(--gold);
+  color: var(--bg);
+  border-color: var(--gold);
+  font-weight: 600;
+}
+
+/* RESULTS GRID */
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 28px 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.results-count {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--text-faint);
+  text-transform: uppercase;
+}
+
+.results-count span {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.clear-btn {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 0;
+  color: var(--text-faint);
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.clear-btn:hover { color: var(--gold); }
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 0;
+  transition: border-color 0.2s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--gold-dim);
+  transition: background 0.2s;
+}
+
+.card:hover {
+  border-color: var(--gold-dim);
+}
+
+.card:hover::before { background: var(--gold); }
+
+.card-header {
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(to right, rgba(201, 168, 76, 0.03), transparent);
+}
+
+.card-category {
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.card-title {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+
+.card-aka {
+  font-size: 10px;
+  color: var(--text-faint);
+  margin-top: 3px;
+  letter-spacing: 0.04em;
+  font-style: italic;
+}
+
+.card-body {
+  padding: 14px 18px 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.duration-block {
+  background: var(--bg-3);
+  border-left: 2px solid var(--gold);
+  padding: 10px 12px;
+}
+
+.duration-label {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.duration-value {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  letter-spacing: -0.01em;
+}
+
+.duration-value .unit {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.section-label {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.section-label::before {
+  content: '▸';
+  color: var(--gold-dim);
+  font-size: 10px;
+}
+
+.regimen-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.regimen-list li {
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.5;
+  padding-left: 12px;
+  position: relative;
+}
+
+.regimen-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--gold-dim);
+}
+
+.regimen-list strong {
+  color: var(--gold-bright);
+  font-weight: 500;
+}
+
+.regimen-list .dose {
+  color: var(--text-dim);
+  font-size: 11.5px;
+}
+
+.caveat {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  line-height: 1.5;
+  font-family: var(--serif);
+  font-style: italic;
+  padding: 8px 10px;
+  background: rgba(224, 138, 62, 0.06);
+  border-left: 2px solid var(--warn);
+}
+
+.caveat strong {
+  font-style: normal;
+  color: var(--warn);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.pearls {
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.55;
+  font-family: var(--serif);
+}
+
+.pearls ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pearls li {
+  padding-left: 14px;
+  position: relative;
+}
+
+.pearls li::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  color: var(--gold-dim);
+  font-size: 8px;
+  top: 7px;
+}
+
+.card-footer {
+  padding: 10px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-2);
+  font-size: 10px;
+  color: var(--text-faint);
+  letter-spacing: 0.05em;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.card-footer .source {
+  color: var(--text-dim);
+}
+
+.card-footer .source strong {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-faint);
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+.no-results strong {
+  display: block;
+  font-family: var(--mono);
+  font-style: normal;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+/* FOOTER / DISCLAIMER */
+.disclaimer {
+  margin-top: 48px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--danger);
+  background: var(--bg-2);
+  font-size: 11px;
+  color: var(--text-dim);
+  line-height: 1.6;
+  font-family: var(--serif);
+}
+
+.disclaimer strong {
+  color: var(--danger);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+  font-style: normal;
+}
+
+/* Expand/collapse for details */
+details.extra {
+  margin-top: 4px;
+}
+
+details.extra summary {
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  padding: 4px 0;
+  list-style: none;
+  user-select: none;
+}
+
+details.extra summary::-webkit-details-marker { display: none; }
+
+details.extra summary::before {
+  content: '[+] ';
+  color: var(--gold);
+}
+
+details.extra[open] summary::before {
+  content: '[−] ';
+}
+
+details.extra summary:hover {
+  color: var(--gold);
+}
+
+.extra-content {
+  font-family: var(--serif);
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.6;
+  padding: 6px 0 2px;
+}
+
+.extra-content p + p { margin-top: 6px; }
+
+@media (max-width: 640px) {
+  .container { padding: 20px 16px 60px; }
+  .results { grid-template-columns: 1fr; }
+  h1 { font-size: 24px; }
+  .meta-panel { text-align: left; border-left: 0; border-top: 2px solid var(--gold-dim); padding: 8px 0 0; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-mark">Infectious Disease · Clinical Intelligence</div>
+      <h1>IDSA Antibiotic <em>Duration</em> Reference</h1>
+      <div class="subtitle">Guideline-derived durations, regimens, and consultant-level caveats. Search by condition, syndrome, or pathogen. Intended for use by licensed clinicians familiar with antimicrobial stewardship principles.</div>
+    </div>
+    <div class="meta-panel">
+      <div>Sources · <strong>IDSA / ATS / SHEA / AASLD</strong></div>
+      <div>Entries · <strong id="entryCount">—</strong></div>
+      <div>Revision · <strong>2026.04</strong></div>
+    </div>
+  </div>
+</header>
+
+<section class="search-section">
+  <div class="search-label">Query</div>
+  <div class="search-wrap">
+    <div class="search-prefix">&gt;</div>
+    <input id="searchInput" type="text" placeholder="e.g. community-acquired pneumonia, endocarditis, pyelonephritis, MRSA bacteremia…" autocomplete="off" autofocus>
+  </div>
+  <div class="search-hint">Search matches condition, alternate names, pathogens, and regimens. Try: CAP, HAP, SSTI, UTI, osteo, meningitis, C. diff, aspiration, cellulitis, endocarditis, pyelo, PJI</div>
+  <div class="filters" id="filters"></div>
+</section>
+
+<div class="results-header">
+  <div class="results-count">Showing · <span id="count">0</span> of <span id="total">0</span></div>
+  <button class="clear-btn" id="clearBtn">Clear filters ✕</button>
+</div>
+
+<div class="results" id="results"></div>
+
+<div class="disclaimer">
+  <strong>Clinical use notice</strong>
+  Durations reflect IDSA / ATS / SHEA published guidance at time of revision and are generalized to uncomplicated adult immunocompetent hosts unless otherwise noted. Individualize based on source control, clinical response, host factors (immunocompromise, renal/hepatic function, drug-drug interactions), local antibiogram, and stewardship considerations. Shorter-course data (e.g., 5-day CAP, 7-day GNR bacteremia) continues to accumulate; always verify against the most recent guideline edition before prescribing.
+</div>
+
+</div>
+
+<script>
+const DATA = [
+  // =========== RESPIRATORY ===========
+  {
+    category: "Respiratory",
+    title: "Community-Acquired Pneumonia (CAP) — outpatient",
+    aka: "CAP, ambulatory",
+    duration: "5 days",
+    durationNote: "minimum, if afebrile ≥48h & ≤1 CAP-related sign of instability",
+    regimens: [
+      { label: "Healthy, no comorbidities", dose: "Amoxicillin 1 g PO TID  •  OR doxycycline 100 mg PO BID  •  OR macrolide (if local pneumococcal resistance <25%)" },
+      { label: "With comorbidities", dose: "Amox/clav 875/125 mg PO BID or cephalosporin  +  macrolide or doxycycline  •  OR respiratory fluoroquinolone monotherapy" }
+    ],
+    caveat: "Do not stop at day 5 if still febrile, hemodynamically unstable, or with unresolved end-organ dysfunction. Extend for complicated pathogens (S. aureus, Pseudomonas, Legionella) or complications (empyema, meningitis).",
+    pearls: [
+      "IDSA/ATS 2019: procalcitonin should NOT be used to withhold initial antibiotics in suspected CAP.",
+      "Routine anaerobic coverage is not required for aspiration pneumonia unless lung abscess or empyema is present.",
+      "Corticosteroids not routinely recommended except in refractory septic shock."
+    ],
+    source: "IDSA/ATS 2019 CAP Guideline",
+    tags: ["respiratory", "pneumonia", "outpatient"]
+  },
+  {
+    category: "Respiratory",
+    title: "Community-Acquired Pneumonia (CAP) — inpatient, non-severe",
+    aka: "Hospitalized CAP, ward",
+    duration: "5–7 days",
+    durationNote: "once clinically stable",
+    regimens: [
+      { label: "Standard", dose: "Ceftriaxone 1–2 g IV q24h  +  azithromycin 500 mg IV/PO q24h" },
+      { label: "β-lactam alternative", dose: "Ampicillin-sulbactam 1.5–3 g IV q6h  +  macrolide OR doxycycline" },
+      { label: "Monotherapy option", dose: "Levofloxacin 750 mg IV/PO q24h  OR moxifloxacin 400 mg IV/PO q24h" }
+    ],
+    caveat: "7-day course appropriate for P. aeruginosa or MRSA. Extend to ≥3 weeks for confirmed Legionella pneumophila or Burkholderia. For necrotizing pneumonia / lung abscess → treat until radiographic resolution or 4–6 weeks.",
+    pearls: [
+      "Stability criteria (IDSA 2019): HR <100, RR ≤24, SBP ≥90, SaO2 ≥90% on room air or baseline, temp ≤37.8°C, able to tolerate PO, normal mentation.",
+      "De-escalate: stop macrolide/atypical coverage at 48h if respiratory viral PCR & Legionella urine Ag negative, and cultures do not suggest atypical pathogen.",
+      "Do not cover MRSA or Pseudomonas empirically unless prior isolation, recent hospitalization + IV antibiotics within 90 days, or locally validated risk factors."
+    ],
+    source: "IDSA/ATS 2019 CAP Guideline (Metlay et al., AJRCCM)",
+    tags: ["respiratory", "pneumonia", "inpatient"]
+  },
+  {
+    category: "Respiratory",
+    title: "Community-Acquired Pneumonia — severe / ICU",
+    aka: "sCAP, severe pneumonia",
+    duration: "5–7 days",
+    durationNote: "extend for Pseudomonas, MRSA, or complications",
+    regimens: [
+      { label: "Standard severe CAP", dose: "β-lactam (ceftriaxone 2 g or amp-sulbactam)  +  azithromycin  OR  β-lactam  +  respiratory FQ" },
+      { label: "MRSA risk (prior +MRSA, necrotizing PNA, severe sepsis)", dose: "Add vancomycin 15–20 mg/kg IV q8–12h (trough 15–20) or linezolid 600 mg IV/PO q12h" },
+      { label: "Pseudomonas risk", dose: "Antipseudomonal β-lactam (pip-tazo, cefepime, meropenem) + aminoglycoside or FQ" }
+    ],
+    caveat: "De-escalate MRSA and Pseudomonas coverage at 48h if cultures (including nasal MRSA PCR) are negative and clinically improving. Nasal MRSA PCR has NPV ~99% for MRSA pneumonia.",
+    pearls: [
+      "Severe CAP: 1 major (mechanical ventilation or septic shock on vasopressors) OR ≥3 minor criteria.",
+      "Consider adjunctive steroids (hydrocortisone 200 mg/day × 4–8 days) in severe CAP with septic shock per 2023 CAPE-COD data — not yet a formal IDSA recommendation.",
+      "Azithromycin may have mortality benefit independent of atypical coverage in severe CAP."
+    ],
+    source: "IDSA/ATS 2019 CAP Guideline",
+    tags: ["respiratory", "pneumonia", "icu", "severe"]
+  },
+  {
+    category: "Respiratory",
+    title: "Hospital-Acquired & Ventilator-Associated Pneumonia (HAP/VAP)",
+    aka: "HAP, VAP, nosocomial pneumonia",
+    duration: "7 days",
+    durationNote: "for most patients — equivalent outcomes vs longer courses",
+    regimens: [
+      { label: "Empiric (low MRSA & MDR risk)", dose: "Pip-tazo 4.5 g IV q6h (extended infusion)  OR  cefepime 2 g IV q8h  OR  levofloxacin 750 mg IV q24h" },
+      { label: "MRSA risk (prior MRSA, IV abx <90d, high local prevalence >20%)", dose: "Add vancomycin or linezolid" },
+      { label: "Double Pseudomonas coverage (structural lung dz, septic shock, ≥1 MDR risk factor)", dose: "β-lactam (pip-tazo, cefepime, meropenem)  +  FQ or aminoglycoside" }
+    ],
+    caveat: "Narrow to a single active agent once susceptibilities return. Pseudomonas bacteremia or necrotizing infection may warrant ≥14 days.",
+    pearls: [
+      "IDSA/ATS 2016: 7 days is recommended even for non-fermenting GNRs (Pseudomonas, Acinetobacter) — based on meta-analyses showing non-inferiority.",
+      "Procalcitonin may support earlier discontinuation when combined with clinical criteria.",
+      "Obtain respiratory cultures BEFORE initiating antibiotics whenever feasible."
+    ],
+    source: "IDSA/ATS 2016 HAP/VAP Guideline (Kalil et al., CID)",
+    tags: ["respiratory", "pneumonia", "nosocomial", "vap", "hap"]
+  },
+  {
+    category: "Respiratory",
+    title: "Aspiration Pneumonia / Pneumonitis",
+    aka: "aspiration",
+    duration: "5–7 days (aspiration pneumonia)  •  0 days (chemical pneumonitis)",
+    durationNote: "longer if abscess or empyema",
+    regimens: [
+      { label: "Community-onset aspiration pneumonia", dose: "Ampicillin-sulbactam 3 g IV q6h  OR  ceftriaxone (anaerobic coverage generally NOT required)" },
+      { label: "Lung abscess / necrotizing / empyema", dose: "Amp-sulbactam or pip-tazo  ×  treat until radiographic resolution; typically 3–6 weeks" }
+    ],
+    caveat: "2019 CAP guideline de-emphasizes routine anaerobic coverage for simple aspiration pneumonia. Reserve anaerobes for lung abscess, empyema, severe periodontal disease, or putrid sputum.",
+    pearls: [
+      "Distinguish aspiration pneumonitis (chemical, within 24–48h, often self-resolving) from aspiration pneumonia (bacterial, infiltrate + clinical signs).",
+      "Clindamycin is no longer preferred — increasing C. difficile risk and anaerobic resistance."
+    ],
+    source: "IDSA/ATS 2019 CAP Guideline",
+    tags: ["respiratory", "pneumonia", "aspiration"]
+  },
+  {
+    category: "Respiratory",
+    title: "Acute Bacterial Sinusitis",
+    aka: "sinusitis, rhinosinusitis",
+    duration: "5–7 days (adults)  •  10–14 days (children)",
+    durationNote: "if treatment indicated",
+    regimens: [
+      { label: "First-line", dose: "Amox/clav 875/125 mg PO BID (high-dose 2 g BID if age ≥65, recent abx, hospitalization, immunocompromised, severe)" },
+      { label: "PCN allergy", dose: "Doxycycline 100 mg PO BID  OR  levofloxacin 500 mg PO daily  OR  moxifloxacin 400 mg daily" }
+    ],
+    caveat: "Reserve antibiotics for: persistent symptoms ≥10 days without improvement, severe symptoms ≥3–4 days (fever ≥39°C, purulence, facial pain), or double-sickening.",
+    pearls: [
+      "Macrolides and TMP-SMX no longer recommended due to S. pneumoniae resistance ~30%.",
+      "No antibiotic indication in viral URI (majority of cases)."
+    ],
+    source: "IDSA 2012 Acute Bacterial Rhinosinusitis Guideline (Chow et al.)",
+    tags: ["respiratory", "sinusitis", "ent"]
+  },
+
+  // =========== GU / UTI ===========
+  {
+    category: "Genitourinary",
+    title: "Uncomplicated Cystitis (women)",
+    aka: "simple UTI, lower UTI",
+    duration: "Varies by agent (see regimens)",
+    durationNote: "agent-dependent",
+    regimens: [
+      { label: "Nitrofurantoin (preferred)", dose: "100 mg PO BID × 5 days  (avoid if CrCl <30 or pyelonephritis suspected)" },
+      { label: "TMP-SMX", dose: "160/800 mg PO BID × 3 days  (avoid if local E. coli resistance >20%)" },
+      { label: "Fosfomycin", dose: "3 g PO × 1 dose" },
+      { label: "β-lactam (less effective)", dose: "Cefpodoxime, cefdinir × 3–7 days" }
+    ],
+    caveat: "Fluoroquinolones are NOT first-line for uncomplicated cystitis — reserve due to collateral damage and FDA black-box warnings.",
+    pearls: [
+      "Do not treat asymptomatic bacteriuria except in pregnancy or pre-urologic procedures involving mucosal trauma.",
+      "Urine culture not required for uncomplicated cystitis in otherwise healthy women."
+    ],
+    source: "IDSA 2010 Uncomplicated Cystitis/Pyelonephritis Guideline (Gupta et al.)",
+    tags: ["gu", "uti", "cystitis"]
+  },
+  {
+    category: "Genitourinary",
+    title: "Acute Pyelonephritis",
+    aka: "upper UTI, pyelo",
+    duration: "5–14 days (agent-dependent)",
+    durationNote: "shorter with FQ, longer with β-lactams",
+    regimens: [
+      { label: "Outpatient, low FQ resistance (<10%)", dose: "Ciprofloxacin 500 mg PO BID × 7 days  OR  levofloxacin 750 mg PO daily × 5 days" },
+      { label: "Outpatient, TMP-SMX susceptible", dose: "TMP-SMX DS PO BID × 14 days (with IV ceftriaxone 1 g × 1 loading dose)" },
+      { label: "Outpatient, β-lactam", dose: "Cefpodoxime, cefdinir × 10–14 days" },
+      { label: "Inpatient", dose: "Ceftriaxone 1 g IV q24h  OR  pip-tazo / ertapenem / carbapenem if ESBL risk → transition to susceptibility-guided PO ×  total 7 days (if improved) or 10–14 days" }
+    ],
+    caveat: "7-day total course (IV + PO) is supported for clinically responding pyelonephritis including bacteremic cases per recent trials. Extend to 10–14 days for slow response, persistent bacteremia, or complicated UTI.",
+    pearls: [
+      "Obtain urine culture + susceptibilities in all pyelonephritis cases.",
+      "Consider imaging (CT/US) if no improvement at 48–72h to evaluate for obstruction, abscess, or emphysematous pyelonephritis.",
+      "Men with febrile UTI: treat as complicated — minimum 7 days; consider prostatitis (≥4 weeks)."
+    ],
+    source: "IDSA 2010 Acute Pyelonephritis Guideline",
+    tags: ["gu", "uti", "pyelonephritis"]
+  },
+  {
+    category: "Genitourinary",
+    title: "Complicated UTI / Catheter-Associated UTI (CAUTI)",
+    aka: "cUTI, CAUTI",
+    duration: "7 days (if prompt response)  •  10–14 days (delayed response)",
+    durationNote: "replace/remove catheter",
+    regimens: [
+      { label: "Empiric", dose: "Ceftriaxone, pip-tazo, or carbapenem based on local resistance and prior cultures" },
+      { label: "Targeted", dose: "Narrow to oral agent with confirmed activity when stable" }
+    ],
+    caveat: "Remove or replace indwelling catheter before/during therapy whenever feasible. Do not treat asymptomatic bacteriuria in catheterized patients unless pregnant or pre-urologic procedure.",
+    pearls: [
+      "CAUTI diagnosis requires symptoms attributable to UTI + urine culture ≥10³ CFU/mL of ≥1 organism.",
+      "Candiduria rarely requires treatment unless symptomatic, neutropenic, pre-urologic procedure, or low birth weight infant."
+    ],
+    source: "IDSA 2009 CAUTI Guideline (Hooton et al.)",
+    tags: ["gu", "uti", "catheter", "cauti"]
+  },
+  {
+    category: "Genitourinary",
+    title: "Acute Bacterial Prostatitis",
+    aka: "prostatitis acute",
+    duration: "2–4 weeks",
+    durationNote: "longer if chronic",
+    regimens: [
+      { label: "Acute bacterial prostatitis", dose: "Ciprofloxacin 500 mg PO BID  OR  TMP-SMX DS BID × 2–4 weeks" },
+      { label: "Chronic bacterial prostatitis", dose: "FQ or TMP-SMX × 4–6 weeks" }
+    ],
+    caveat: "β-lactams penetrate the inflamed prostate poorly; prefer FQ or TMP-SMX. Avoid prostatic massage in acute disease (risk of bacteremia).",
+    pearls: [
+      "Gram-negative rods (E. coli most common) in younger men; consider STI (GC/CT) if <35 yo and sexually active.",
+      "Rule out abscess (TRUS or CT) if slow response."
+    ],
+    source: "IDSA / AUA guidance",
+    tags: ["gu", "prostatitis"]
+  },
+
+  // =========== BLOODSTREAM / ENDOCARDITIS ===========
+  {
+    category: "Bloodstream",
+    title: "Staphylococcus aureus Bacteremia (MSSA/MRSA) — uncomplicated",
+    aka: "SAB, MRSA bacteremia",
+    duration: "≥14 days (minimum) from first negative blood culture",
+    durationNote: "complicated disease requires 4–6 weeks",
+    regimens: [
+      { label: "MSSA", dose: "Cefazolin 2 g IV q8h  (preferred over nafcillin/oxacillin in most settings — similar efficacy, better tolerability)" },
+      { label: "MRSA", dose: "Vancomycin AUC-guided (target AUC 400–600 mg·h/L) OR daptomycin 8–10 mg/kg IV q24h" }
+    ],
+    caveat: "ALL S. aureus bacteremia requires ID consultation (mortality benefit). Obtain TTE in all; TEE if any of: community-acquired, persistent bacteremia ≥72h, prosthetic valve/device, signs of endocarditis, or high-risk features.",
+    pearls: [
+      "Repeat blood cultures every 48h until clearance. Persistent bacteremia >5–7 days on appropriate therapy = complicated.",
+      "Uncomplicated criteria (ALL must be met): no endocarditis, no implanted prosthesis, follow-up BCx at 2–4 days sterile, defervescence <72h, no metastatic infection.",
+      "Complicated SAB (endocarditis, endovascular, osteomyelitis, septic emboli, prosthetic device): 4–6 weeks minimum, longer based on syndrome."
+    ],
+    source: "IDSA 2011 MRSA Guideline (Liu et al.) + subsequent literature",
+    tags: ["bloodstream", "bacteremia", "staph", "mrsa", "mssa"]
+  },
+  {
+    category: "Bloodstream",
+    title: "Gram-Negative Bacteremia (uncomplicated)",
+    aka: "GNR bacteremia, E. coli bacteremia",
+    duration: "7 days",
+    durationNote: "non-inferior to 14 days in stable patients with source control",
+    regimens: [
+      { label: "Source-directed", dose: "Narrow to PO agent (FQ, TMP-SMX, β-lactam) when clinically stable, afebrile, able to tolerate PO" }
+    ],
+    caveat: "7-day course applies to Enterobacterales with source control (UTI most studied). Longer courses for: endovascular source, undrained abscess, neutropenia, Pseudomonas bacteremia (often 10–14 days), endocarditis, CNS infection.",
+    pearls: [
+      "Yahav 2019 (CID): 7 vs 14 days non-inferior in GNR bacteremia with source control.",
+      "IV-to-PO switch is safe when clinically improved — FQs and TMP-SMX have excellent bioavailability for GNRs.",
+      "Early ID consultation beneficial in MDR GNR (ESBL, CRE) bacteremia."
+    ],
+    source: "Yahav et al. CID 2019; IDSA MDR GNR Treatment Guidance 2023",
+    tags: ["bloodstream", "bacteremia", "gnr", "gram-negative"]
+  },
+  {
+    category: "Bloodstream",
+    title: "Candidemia (non-neutropenic adults)",
+    aka: "Candida bloodstream",
+    duration: "≥14 days from first negative blood culture",
+    durationNote: "+ resolution of signs/symptoms",
+    regimens: [
+      { label: "Initial (empiric & most species)", dose: "Echinocandin: caspofungin 70 mg × 1 then 50 mg IV q24h  OR  micafungin 100 mg IV q24h  OR  anidulafungin 200 mg × 1 then 100 mg IV q24h" },
+      { label: "Step-down", dose: "Fluconazole 400 mg (6 mg/kg) PO daily if isolate susceptible, clinically stable, repeat cultures sterile" }
+    ],
+    caveat: "Remove all intravascular catheters when feasible. Dilated ophtho exam within first week (chorioretinitis/endophthalmitis). TEE if persistent candidemia >5 days, prosthetic valve, or signs of endocarditis. ID consultation recommended.",
+    pearls: [
+      "Daily blood cultures until clearance.",
+      "C. glabrata: often requires echinocandin or higher-dose fluconazole (800 mg); C. krusei: intrinsically fluconazole-resistant; C. auris: multidrug resistance concern.",
+      "Complicated candidemia (endocarditis, thrombophlebitis, metastatic infection) → 4–6 weeks or longer."
+    ],
+    source: "IDSA 2016 Candidiasis Guideline (Pappas et al.)",
+    tags: ["bloodstream", "candidemia", "fungal"]
+  },
+  {
+    category: "Bloodstream",
+    title: "Infective Endocarditis — Native Valve",
+    aka: "NVE, endocarditis",
+    duration: "Varies by organism (see regimens)",
+    durationNote: "4–6 weeks most common",
+    regimens: [
+      { label: "Viridans group strep / S. gallolyticus (PCN-susceptible, MIC ≤0.12)", dose: "PCN G 12–18 MU/24h IV  OR  ceftriaxone 2 g IV daily × 4 weeks  •  OR + gentamicin × 2 weeks (short-course)" },
+      { label: "MSSA NVE", dose: "Nafcillin/oxacillin 2 g IV q4h OR cefazolin 2 g IV q8h × 6 weeks" },
+      { label: "MRSA NVE", dose: "Vancomycin OR daptomycin 8–12 mg/kg q24h × 6 weeks" },
+      { label: "Enterococcus (PCN/ampicillin susceptible)", dose: "Ampicillin + ceftriaxone × 6 weeks  OR  ampicillin + gentamicin × 4–6 weeks" },
+      { label: "HACEK", dose: "Ceftriaxone 2 g IV daily × 4 weeks" },
+      { label: "Culture-negative", dose: "Based on epidemiology; consult ID — typically broad coverage including Bartonella, Coxiella workup" }
+    ],
+    caveat: "Prosthetic valve endocarditis: minimum 6 weeks, add rifampin + gentamicin for staphylococcal PVE. Surgery indicated for: HF, uncontrolled infection, prevention of embolism (large vegetation + embolic event), abscess, persistent bacteremia.",
+    pearls: [
+      "Duke criteria for diagnosis. TEE sensitivity ~90% vs TTE ~60–70%.",
+      "AHA 2015 / ESC 2023 guidelines largely concordant with IDSA practice.",
+      "Partial oral therapy (POET trial) may be appropriate in selected left-sided IE patients after ≥10 days IV — not yet IDSA-endorsed as routine."
+    ],
+    source: "AHA 2015 IE Guideline (endorsed by IDSA)",
+    tags: ["bloodstream", "endocarditis", "ie", "valve"]
+  },
+
+  // =========== CNS ===========
+  {
+    category: "CNS",
+    title: "Acute Bacterial Meningitis — community-acquired",
+    aka: "meningitis, bacterial meningitis",
+    duration: "Varies by pathogen",
+    durationNote: "adjust post-culture",
+    regimens: [
+      { label: "Empiric (age 2–50)", dose: "Vancomycin (AUC-guided) + ceftriaxone 2 g IV q12h  +  dexamethasone 0.15 mg/kg IV q6h × 4 days (give with or before 1st antibiotic dose)" },
+      { label: "Empiric (>50 or immunocompromised)", dose: "Add ampicillin 2 g IV q4h (Listeria coverage)" },
+      { label: "S. pneumoniae (PCN-susceptible, confirmed)", dose: "PCN G or ceftriaxone × 10–14 days" },
+      { label: "N. meningitidis", dose: "Ceftriaxone × 7 days" },
+      { label: "Listeria monocytogenes", dose: "Ampicillin + gentamicin × ≥21 days (at least 3 weeks)" },
+      { label: "H. influenzae", dose: "Ceftriaxone × 7 days" },
+      { label: "Group B Strep", dose: "PCN or ampicillin × 14–21 days" }
+    ],
+    caveat: "Dexamethasone beneficial in pneumococcal meningitis (reduces mortality and neurologic sequelae). Discontinue if pathogen NOT pneumococcus. Do not delay antibiotics for CT or LP in suspected bacterial meningitis.",
+    pearls: [
+      "Empiric therapy should begin within 60 minutes of presentation.",
+      "LP after CT only if focal neurologic findings, new seizure, papilledema, altered mentation, or immunocompromised.",
+      "Repeat LP at 24–48h if S. pneumoniae with reduced susceptibility to ceftriaxone or poor clinical response."
+    ],
+    source: "IDSA 2004 Bacterial Meningitis Guideline (Tunkel et al.)",
+    tags: ["cns", "meningitis"]
+  },
+  {
+    category: "CNS",
+    title: "Healthcare-Associated Ventriculitis / Meningitis",
+    aka: "postop meningitis, shunt infection",
+    duration: "10–21 days (pathogen-dependent)",
+    durationNote: "hardware removal critical",
+    regimens: [
+      { label: "Empiric", dose: "Vancomycin + (cefepime OR ceftazidime OR meropenem)" },
+      { label: "Coagulase-negative staph (most common)", dose: "Vancomycin × 10 days after negative CSF culture (device removal strongly recommended)" },
+      { label: "Gram-negatives", dose: "Meropenem or ceftazidime × 10–14 days after sterilization; intraventricular gentamicin or amikacin if CNS shunt retained and poor response" }
+    ],
+    caveat: "Remove or externalize infected CNS devices (EVD, shunt) whenever clinically feasible. Intraventricular antimicrobial dosing is not FDA-approved but is used in refractory cases.",
+    pearls: [
+      "Consider Propionibacterium (Cutibacterium) acnes in indolent shunt infections — may require prolonged culture (14 days)."
+    ],
+    source: "IDSA 2017 Healthcare-Associated Ventriculitis/Meningitis (Tunkel et al.)",
+    tags: ["cns", "meningitis", "shunt", "device"]
+  },
+  {
+    category: "CNS",
+    title: "Brain Abscess",
+    aka: "cerebral abscess",
+    duration: "6–8 weeks IV",
+    durationNote: "then possible PO continuation per ID",
+    regimens: [
+      { label: "Empiric (community)", dose: "Ceftriaxone 2 g IV q12h + metronidazole 500 mg IV q8h  ±  vancomycin if MRSA risk" },
+      { label: "Post-surgical / post-trauma", dose: "Vancomycin + meropenem OR cefepime + metronidazole" }
+    ],
+    caveat: "Drainage (aspiration or excision) required for abscesses ≥2.5 cm or not responding to medical therapy. Obtain specimens for bacterial, fungal, and mycobacterial cultures.",
+    pearls: [
+      "Serial imaging (MRI) every 1–2 weeks during therapy.",
+      "Nocardia, Toxoplasma, and fungal causes must be considered in immunocompromised hosts."
+    ],
+    source: "IDSA / Neurosurgical consensus",
+    tags: ["cns", "abscess", "brain"]
+  },
+
+  // =========== BONE / JOINT ===========
+  {
+    category: "Bone & Joint",
+    title: "Vertebral Osteomyelitis (native)",
+    aka: "discitis, spinal osteo",
+    duration: "6 weeks",
+    durationNote: "minimum; longer if abscess, hardware, or slow response",
+    regimens: [
+      { label: "Empiric (pending culture)", dose: "Hold antibiotics if hemodynamically stable until image-guided biopsy obtained (unless septic or neurologic compromise)" },
+      { label: "MSSA", dose: "Cefazolin 2 g IV q8h  OR  nafcillin" },
+      { label: "MRSA", dose: "Vancomycin (AUC-guided) OR daptomycin 6–8 mg/kg q24h" },
+      { label: "Gram-negative", dose: "Ceftriaxone  OR  FQ (excellent PO bioavailability)" }
+    ],
+    caveat: "Obtain blood cultures + image-guided biopsy before empiric therapy whenever feasible. Surgical consultation for epidural abscess, cord compression, instability, or failure of medical therapy.",
+    pearls: [
+      "Follow ESR and CRP to monitor response — expect declining trend by 4 weeks.",
+      "MRI remains imaging modality of choice; findings may persist after clinical cure."
+    ],
+    source: "IDSA 2015 Native Vertebral Osteomyelitis Guideline (Berbari et al.)",
+    tags: ["bone", "osteomyelitis", "spine", "discitis"]
+  },
+  {
+    category: "Bone & Joint",
+    title: "Diabetic Foot Infection",
+    aka: "DFI, diabetic foot osteo",
+    duration: "Varies by severity",
+    durationNote: "see regimens",
+    regimens: [
+      { label: "Mild (superficial, cellulitis ≤2 cm)", dose: "PO: cephalexin, dicloxacillin, amox/clav × 1–2 weeks" },
+      { label: "Moderate (deeper, limb-threatening)", dose: "IV or PO: amp-sulbactam, ertapenem, or FQ + clinda/metro × 1–3 weeks" },
+      { label: "Severe (systemic toxicity)", dose: "Broad-spectrum IV (pip-tazo, carbapenem) ± MRSA coverage × 2–4 weeks" },
+      { label: "Osteomyelitis — with complete resection of infected bone", dose: "2–5 days post-op" },
+      { label: "Osteomyelitis — residual infected bone after surgery", dose: "3 weeks" },
+      { label: "Osteomyelitis — no surgical resection / treated medically", dose: "≥3 months (per IWGDF) or 6 weeks (varies)" }
+    ],
+    caveat: "Probe-to-bone positive + plain film abnormality has high PPV for osteomyelitis in DFI. Obtain bone culture via aseptic biopsy when possible (guides narrow therapy).",
+    pearls: [
+      "Surface swabs are unreliable — deep tissue or bone specimens preferred.",
+      "Multidisciplinary care (ID, vascular, podiatry/surgery, endocrine) improves limb salvage."
+    ],
+    source: "IDSA 2012 DFI Guideline (Lipsky et al.) + IWGDF updates",
+    tags: ["bone", "osteomyelitis", "diabetic", "foot", "dfi"]
+  },
+  {
+    category: "Bone & Joint",
+    title: "Prosthetic Joint Infection (PJI)",
+    aka: "PJI, hardware infection",
+    duration: "3 months (hip)  •  6 months (knee)",
+    durationNote: "with debridement + retention; shorter if 2-stage revision",
+    regimens: [
+      { label: "Staphylococcus (DAIR — debridement, antibiotics, implant retention)", dose: "IV anti-staph × 2–6 weeks  →  PO rifampin-based combo (e.g., rifampin + FQ or TMP-SMX or doxycycline) to complete 3 mo (hip) or 6 mo (knee)" },
+      { label: "1-stage exchange", dose: "IV × 2–6 weeks then PO × total 3 months" },
+      { label: "2-stage exchange", dose: "IV × 4–6 weeks between stages; hold abx 2 weeks before reimplantation for culture" }
+    ],
+    caveat: "DAIR only appropriate if: stable implant, <3–4 weeks of symptoms, no sinus tract, susceptible organism, intact soft tissue envelope. Rifampin is CRITICAL for staphylococcal biofilm activity — use combination (never monotherapy).",
+    pearls: [
+      "Obtain ≥3–6 intraoperative tissue cultures (not swabs).",
+      "Elevated ESR, CRP, synovial WBC/neutrophil %, alpha-defensin support diagnosis.",
+      "Chronic suppressive PO therapy in selected cases (poor surgical candidates)."
+    ],
+    source: "IDSA 2013 PJI Guideline (Osmon et al.)",
+    tags: ["bone", "joint", "prosthetic", "hardware", "pji"]
+  },
+  {
+    category: "Bone & Joint",
+    title: "Septic Arthritis (native joint, non-gonococcal)",
+    aka: "native joint infection",
+    duration: "2–4 weeks",
+    durationNote: "longer if S. aureus or complicated",
+    regimens: [
+      { label: "Empiric", dose: "Vancomycin + ceftriaxone (or cefepime if nosocomial)" },
+      { label: "MSSA / MRSA", dose: "Cefazolin / vancomycin × 4 weeks (at least 2 wk IV then PO switch if option)" },
+      { label: "Streptococcus / Gram-negative", dose: "2 weeks typically sufficient with source control" }
+    ],
+    caveat: "Joint drainage (arthroscopic or arthrotomy) is essential — antibiotics alone are insufficient. Repeat aspiration daily or continuous drainage in large joints.",
+    pearls: [
+      "Synovial WBC typically >50,000/µL with >90% PMN in bacterial arthritis.",
+      "Gonococcal arthritis: ceftriaxone 1 g IV/IM q24h × 7 days (with co-treatment for chlamydia)."
+    ],
+    source: "IDSA / British Society for Rheumatology guidance",
+    tags: ["bone", "joint", "septic arthritis"]
+  },
+
+  // =========== SKIN / SOFT TISSUE ===========
+  {
+    category: "Skin & Soft Tissue",
+    title: "Cellulitis / Erysipelas (non-purulent)",
+    aka: "cellulitis",
+    duration: "5–6 days",
+    durationNote: "extend if slow response",
+    regimens: [
+      { label: "Mild", dose: "Cephalexin 500 mg PO QID  OR  dicloxacillin 500 mg PO QID  OR  penicillin VK (erysipelas)" },
+      { label: "Moderate (systemic signs)", dose: "Cefazolin 1–2 g IV q8h  OR  ceftriaxone" },
+      { label: "Severe / necrotizing concern", dose: "Broad-spectrum + surgical consult (see necrotizing)" }
+    ],
+    caveat: "Routine MRSA coverage NOT recommended for non-purulent cellulitis unless penetrating trauma, nasal MRSA colonization, IVDU, or SIRS. Elevate limb, treat underlying tinea pedis / edema.",
+    pearls: [
+      "IDSA 2014 SSTI: 5 days sufficient if clinically improving (Hepburn trial).",
+      "Consider prophylaxis (PCN BID) in patients with ≥3 recurrences/year after addressing predisposing factors."
+    ],
+    source: "IDSA 2014 SSTI Guideline (Stevens et al.)",
+    tags: ["skin", "sst", "cellulitis", "erysipelas"]
+  },
+  {
+    category: "Skin & Soft Tissue",
+    title: "Purulent SSTI (abscess, furuncle, carbuncle)",
+    aka: "abscess",
+    duration: "5–7 days",
+    durationNote: "after I&D",
+    regimens: [
+      { label: "Simple abscess", dose: "Incision & drainage alone often sufficient for small uncomplicated abscesses" },
+      { label: "Moderate/severe or systemic signs", dose: "I&D + TMP-SMX DS BID  OR  doxycycline 100 mg BID  OR  clindamycin × 5–7 days" },
+      { label: "Severe / immunocompromised", dose: "Vancomycin or linezolid IV" }
+    ],
+    caveat: "MRSA coverage is indicated for purulent SSTI. Send culture of purulent material when obtaining I&D.",
+    pearls: [
+      "Recurrent abscesses: evaluate for MRSA colonization; decolonization with mupirocin + chlorhexidine bathing × 5 days."
+    ],
+    source: "IDSA 2014 SSTI Guideline",
+    tags: ["skin", "sst", "abscess", "mrsa"]
+  },
+  {
+    category: "Skin & Soft Tissue",
+    title: "Necrotizing Fasciitis / Necrotizing Soft Tissue Infection",
+    aka: "nec fasc, NSTI, Fournier",
+    duration: "Until no further debridement needed + 48–72h of clinical stability",
+    durationNote: "typically 2–3 weeks",
+    regimens: [
+      { label: "Empiric (polymicrobial)", dose: "Vancomycin + pip-tazo  OR  carbapenem  +  clindamycin 900 mg IV q8h (toxin suppression)" },
+      { label: "GAS (Streptococcus pyogenes)", dose: "Penicillin G 4 MU IV q4h + clindamycin × 10–14 days (+ IVIG 1 g/kg day 1 then 0.5 g/kg days 2–3 if toxic shock)" },
+      { label: "Clostridial myonecrosis (gas gangrene)", dose: "Penicillin + clindamycin" },
+      { label: "Vibrio vulnificus", dose: "Doxycycline + ceftriaxone" },
+      { label: "Aeromonas", dose: "Doxycycline + ciprofloxacin" }
+    ],
+    caveat: "SURGICAL EMERGENCY — prompt and repeated debridement is the cornerstone of therapy. Antibiotics without surgery = fatal. LRINEC score supportive but imperfect.",
+    pearls: [
+      "Clindamycin added for ribosomal toxin suppression in strep/clostridial disease.",
+      "Consider HBO in select centers (clostridial myonecrosis).",
+      "IDSA 2014: IVIG may be considered in streptococcal toxic shock."
+    ],
+    source: "IDSA 2014 SSTI Guideline",
+    tags: ["skin", "sst", "necrotizing", "fournier", "gas"]
+  },
+  {
+    category: "Skin & Soft Tissue",
+    title: "Animal Bite Wounds",
+    aka: "dog bite, cat bite",
+    duration: "Prophylaxis: 3–5 days  •  Established infection: 7–14 days",
+    durationNote: "",
+    regimens: [
+      { label: "Prophylaxis / empiric", dose: "Amoxicillin-clavulanate 875/125 mg PO BID" },
+      { label: "PCN allergy", dose: "Doxycycline + metronidazole  OR  TMP-SMX + metronidazole  OR  moxifloxacin" }
+    ],
+    caveat: "Prophylaxis indicated for: moderate/severe wounds, hand/face/genital/periarticular wounds, crush injuries, puncture wounds, wounds requiring closure, immunocompromised, or cat bites (high infection rate ~50%).",
+    pearls: [
+      "Pasteurella multocida in ~50% cat bites, ~25% dog bites.",
+      "Capnocytophaga canimorgus in asplenic/cirrhotic patients → fulminant sepsis.",
+      "Update tetanus; rabies PEP per exposure."
+    ],
+    source: "IDSA 2014 SSTI Guideline",
+    tags: ["skin", "bite", "pasteurella"]
+  },
+
+  // =========== GI ===========
+  {
+    category: "Gastrointestinal",
+    title: "C. difficile Infection — initial non-severe",
+    aka: "CDI, C diff",
+    duration: "10 days",
+    durationNote: "initial episode",
+    regimens: [
+      { label: "Preferred (non-severe initial)", dose: "Fidaxomicin 200 mg PO BID × 10 days" },
+      { label: "Alternative", dose: "Vancomycin 125 mg PO QID × 10 days" },
+      { label: "Metronidazole (only if above unavailable)", dose: "500 mg PO TID × 10–14 days (no longer first-line)" }
+    ],
+    caveat: "Fidaxomicin preferred over vancomycin (IDSA/SHEA 2021 update) due to lower recurrence. Metronidazole downgraded to alternative only when first-line agents unavailable.",
+    pearls: [
+      "Avoid anti-motility agents in moderate/severe disease.",
+      "Discontinue inciting antibiotics when possible.",
+      "Do not test for cure — PCR/toxin can remain positive post-resolution."
+    ],
+    source: "IDSA/SHEA 2021 CDI Focused Update (Johnson et al.)",
+    tags: ["gi", "cdiff", "clostridioides"]
+  },
+  {
+    category: "Gastrointestinal",
+    title: "C. difficile — fulminant / first recurrence / multi-recurrent",
+    aka: "severe CDI, recurrent CDI",
+    duration: "10 days (most)  •  Tapered pulse (recurrent)",
+    durationNote: "",
+    regimens: [
+      { label: "Fulminant (hypotension, ileus, megacolon)", dose: "Vancomycin 500 mg PO/NG QID + metronidazole 500 mg IV q8h  ±  vancomycin PR 500 mg in 100 mL saline q6h if ileus" },
+      { label: "First recurrence", dose: "Fidaxomicin × 10 days (preferred)  OR  vancomycin tapered/pulsed × 6+ weeks  ±  bezlotoxumab 10 mg/kg IV × 1" },
+      { label: "Multiple recurrences", dose: "Fecal microbiota transplant (FMT) or microbiome therapeutic (RBX2660/SER-109) after ≥2nd recurrence" }
+    ],
+    caveat: "Fulminant CDI: early surgical consultation (colectomy or diverting loop ileostomy with colonic lavage). Bezlotoxumab reduces recurrence by ~40%.",
+    pearls: [
+      "Vancomycin taper example: 125 mg QID × 10–14 d → BID × 7 d → daily × 7 d → every 2–3 d × 2–8 weeks."
+    ],
+    source: "IDSA/SHEA 2021 CDI Update; ACG 2021",
+    tags: ["gi", "cdiff", "recurrent", "fulminant"]
+  },
+  {
+    category: "Gastrointestinal",
+    title: "Secondary Peritonitis / Complicated Intra-Abdominal Infection",
+    aka: "cIAI, peritonitis, intra-abd abscess",
+    duration: "4 days after adequate source control",
+    durationNote: "STOP-IT trial",
+    regimens: [
+      { label: "Community-acquired, mild–moderate", dose: "Ceftriaxone + metronidazole  OR  ertapenem  OR  moxifloxacin" },
+      { label: "High-risk / healthcare-associated / severe", dose: "Pip-tazo  OR  meropenem / imipenem / doripenem  ±  vancomycin (if MRSA risk)  ±  echinocandin (if Candida risk)" }
+    ],
+    caveat: "Source control (drainage, debridement, repair of perforation) is mandatory — antibiotics alone insufficient. STOP-IT (NEJM 2015): 4-day fixed course non-inferior to longer therapy IF adequate source control achieved.",
+    pearls: [
+      "If inadequate source control: continue until clinical resolution + normalization of inflammatory markers (typically 7–10 days).",
+      "Extend empiric Candida coverage if: upper GI perforation, immunocompromise, recent broad-spectrum antibiotics, recurrent surgery."
+    ],
+    source: "IDSA 2010 cIAI Guideline (Solomkin et al.); STOP-IT 2015",
+    tags: ["gi", "peritonitis", "intra-abdominal", "ciai"]
+  },
+  {
+    category: "Gastrointestinal",
+    title: "Spontaneous Bacterial Peritonitis (SBP)",
+    aka: "SBP, ascites infection",
+    duration: "5–7 days",
+    durationNote: "in cirrhotic adults",
+    regimens: [
+      { label: "Empiric", dose: "Ceftriaxone 2 g IV q24h × 5–7 days" },
+      { label: "PCN allergy / nosocomial", dose: "Pip-tazo or carbapenem based on local resistance" }
+    ],
+    caveat: "Diagnosis: ascites PMN ≥250/µL. Add IV albumin 1.5 g/kg on day 1 and 1 g/kg on day 3 in patients with Cr >1 mg/dL, BUN >30, or bilirubin >4 (AASLD) — reduces HRS and mortality.",
+    pearls: [
+      "Secondary prophylaxis (indefinite): norfloxacin 400 mg PO daily or ciprofloxacin 500 mg PO daily or TMP-SMX DS daily.",
+      "Primary prophylaxis if: ascites protein <1.5 + advanced liver disease, or variceal hemorrhage."
+    ],
+    source: "AASLD 2021 Ascites/SBP Guideline",
+    tags: ["gi", "peritonitis", "sbp", "cirrhosis"]
+  },
+  {
+    category: "Gastrointestinal",
+    title: "Acute Cholangitis / Cholecystitis",
+    aka: "cholangitis, cholecystitis",
+    duration: "4–7 days",
+    durationNote: "after source control",
+    regimens: [
+      { label: "Community-acquired, mild-moderate", dose: "Ceftriaxone + metronidazole  OR  pip-tazo" },
+      { label: "Severe / healthcare-associated", dose: "Pip-tazo or carbapenem; add vancomycin for enterococcus in healthcare-associated or post-intervention" }
+    ],
+    caveat: "Biliary drainage (ERCP, PTC, or surgery) is the cornerstone of cholangitis therapy. Cholecystectomy for cholecystitis.",
+    pearls: [
+      "Tokyo guidelines 2018: severity grading drives urgency of drainage and antibiotic duration."
+    ],
+    source: "IDSA 2010 cIAI; Tokyo Guidelines",
+    tags: ["gi", "cholangitis", "cholecystitis", "biliary"]
+  },
+  {
+    category: "Gastrointestinal",
+    title: "Infectious Diarrhea / Traveler's Diarrhea",
+    aka: "gastroenteritis, travelers diarrhea",
+    duration: "1–5 days (agent-dependent)",
+    durationNote: "only selected pathogens",
+    regimens: [
+      { label: "Shigella", dose: "Ciprofloxacin 500 mg PO BID × 3 days  OR  azithromycin 500 mg × 3 days  OR  ceftriaxone × 2–5 days" },
+      { label: "Campylobacter", dose: "Azithromycin 500 mg PO × 3 days (FQ resistance common)" },
+      { label: "Non-typhoidal Salmonella", dose: "Treat only if: <3 mo, >50 with atherosclerosis, immunocompromised, prosthetic vascular graft, hemoglobinopathy — FQ × 7–14 days" },
+      { label: "Typhoid (enteric fever)", dose: "Ceftriaxone × 10–14 days  OR  azithromycin × 7 days" },
+      { label: "ETEC / traveler's diarrhea (moderate-severe)", dose: "Azithromycin 1 g PO × 1  OR  ciprofloxacin 750 mg PO × 1 (single-dose)" },
+      { label: "Giardia", dose: "Tinidazole 2 g PO × 1  OR  metronidazole 500 mg TID × 5–7 days  OR  nitazoxanide × 3 days" }
+    ],
+    caveat: "Avoid empiric antibiotics in suspected STEC (Shiga-toxin E. coli) — risk of HUS. Most acute diarrhea is self-limited and does not require antibiotics.",
+    pearls: [
+      "Stool culture / GI PCR panel recommended for: bloody diarrhea, severe dehydration, fever, immunocompromised, or public health indications."
+    ],
+    source: "IDSA 2017 Infectious Diarrhea Guideline (Shane et al.)",
+    tags: ["gi", "diarrhea", "gastroenteritis"]
+  },
+
+  // =========== OTHER ===========
+  {
+    category: "Other",
+    title: "Febrile Neutropenia (high-risk)",
+    aka: "neutropenic fever, FN",
+    duration: "Until ANC recovery + afebrile ≥48h + cultures negative",
+    durationNote: "",
+    regimens: [
+      { label: "Empiric", dose: "Pip-tazo 4.5 g IV q6–8h  OR  cefepime 2 g IV q8h  OR  meropenem" },
+      { label: "Add vancomycin if", dose: "Hemodynamic instability, pneumonia, soft tissue infection, catheter infection, prior MRSA, severe mucositis" },
+      { label: "Add antifungal if", dose: "Persistent fever >4–7 days on broad-spectrum antibacterials — consider caspofungin, L-AmB, or voriconazole based on risk" }
+    ],
+    caveat: "MASCC score stratifies risk. Low-risk febrile neutropenia (MASCC ≥21) may be managed with oral levofloxacin + amox-clav outpatient. Do not delay empiric antibiotics — initiate within 1 hour.",
+    pearls: [
+      "G-CSF may shorten neutropenia but mortality benefit unclear.",
+      "Surveillance for invasive fungal disease in prolonged neutropenia (>7 days): galactomannan, beta-D-glucan, HRCT chest."
+    ],
+    source: "IDSA 2010 Neutropenic Fever Guideline (Freifeld et al.); NCCN/ASCO",
+    tags: ["other", "neutropenic", "fever", "oncology"]
+  },
+  {
+    category: "Other",
+    title: "Asymptomatic Bacteriuria",
+    aka: "ASB",
+    duration: "Do not treat (most)",
+    durationNote: "exceptions below",
+    regimens: [
+      { label: "Pregnancy", dose: "Treat per susceptibilities × 4–7 days" },
+      { label: "Before urologic procedure with mucosal trauma", dose: "Short course (1–3 days) targeted to organism, begun shortly before procedure" }
+    ],
+    caveat: "IDSA 2019: Do NOT screen or treat ASB in elderly, diabetics, kidney transplant (>1 mo post), spinal cord injury, catheterized patients, or any non-pregnant adult without planned urologic intervention. Treatment selects for resistance and causes adverse events without benefit.",
+    pearls: [
+      "ASB ≠ UTI. Confusion alone without other UTI symptoms in elderly is not a valid indication."
+    ],
+    source: "IDSA 2019 Asymptomatic Bacteriuria Guideline (Nicolle et al.)",
+    tags: ["gu", "uti", "asymptomatic", "stewardship"]
+  },
+  {
+    category: "Other",
+    title: "Lyme Disease",
+    aka: "Lyme, borreliosis",
+    duration: "10–28 days (stage-dependent)",
+    durationNote: "",
+    regimens: [
+      { label: "Early localized (erythema migrans)", dose: "Doxycycline 100 mg PO BID × 10 days  OR  amoxicillin 500 mg PO TID × 14 days  OR  cefuroxime axetil × 14 days" },
+      { label: "Early disseminated (multiple EM, facial palsy, carditis without block)", dose: "Doxycycline × 14–21 days" },
+      { label: "Lyme meningitis / carditis with AV block / encephalomyelitis", dose: "Ceftriaxone 2 g IV q24h × 14–21 days" },
+      { label: "Lyme arthritis", dose: "Doxycycline or amoxicillin × 28 days  (ceftriaxone IV × 2–4 weeks if refractory)" }
+    ],
+    caveat: "Post-treatment Lyme disease syndrome (PTLDS) does NOT respond to prolonged antibiotics — multiple RCTs show no benefit and significant harm. IDSA/AAN/ACR 2020 strongly recommend against prolonged or repeated courses.",
+    pearls: [
+      "Single-dose doxycycline 200 mg within 72h of tick removal: consider prophylaxis in high-risk exposures (engorged Ixodes tick, endemic area)."
+    ],
+    source: "IDSA/AAN/ACR 2020 Lyme Guideline (Lantos et al.)",
+    tags: ["other", "lyme", "tick"]
+  },
+  {
+    category: "Other",
+    title: "Acute Pharyngitis — Group A Strep",
+    aka: "strep throat, GAS pharyngitis",
+    duration: "10 days",
+    durationNote: "full course to prevent rheumatic fever",
+    regimens: [
+      { label: "First-line", dose: "Penicillin VK 500 mg PO BID–TID × 10 days  OR  amoxicillin 50 mg/kg (max 1 g) PO daily × 10 days" },
+      { label: "PCN allergy (non-anaphylactic)", dose: "Cephalexin × 10 days  OR  cefadroxil × 10 days" },
+      { label: "PCN allergy (anaphylactic)", dose: "Clindamycin × 10 days  OR  azithromycin × 5 days (resistance ~15%)" }
+    ],
+    caveat: "Only treat confirmed GAS (RADT or throat culture). Centor/McIsaac criteria guide testing. No role for empiric treatment of sore throat without testing.",
+    pearls: [
+      "Rheumatic fever prophylaxis is the primary rationale for antibiotic treatment.",
+      "Asymptomatic GAS carriage does not require treatment."
+    ],
+    source: "IDSA 2012 GAS Pharyngitis Guideline (Shulman et al.)",
+    tags: ["respiratory", "pharyngitis", "strep", "gas"]
+  },
+  {
+    category: "Other",
+    title: "Acute Otitis Media (adults & children)",
+    aka: "AOM, ear infection",
+    duration: "5–10 days (age-dependent)",
+    durationNote: "",
+    regimens: [
+      { label: "First-line", dose: "Amoxicillin 90 mg/kg/day divided BID  OR  amox-clav if recent amoxicillin, conjunctivitis, or treatment failure" },
+      { label: "Duration by age", dose: "<2 yr or severe: 10 days  •  2–5 yr: 7 days  •  ≥6 yr: 5–7 days" }
+    ],
+    caveat: "Observation (no immediate antibiotic) is option for non-severe unilateral AOM in children ≥6 months–2 years or any age >2 years, with close follow-up and shared decision-making.",
+    pearls: [
+      "Avoid macrolides and TMP-SMX due to poor pneumococcal activity.",
+      "Consider tympanocentesis for treatment failure or recurrence."
+    ],
+    source: "AAP 2013 AOM Guideline",
+    tags: ["respiratory", "ear", "otitis", "aom"]
+  },
+  {
+    category: "Genitourinary",
+    title: "Pelvic Inflammatory Disease (PID)",
+    aka: "PID, salpingitis",
+    duration: "14 days",
+    durationNote: "",
+    regimens: [
+      { label: "Outpatient", dose: "Ceftriaxone 500 mg IM × 1 + doxycycline 100 mg PO BID × 14 days + metronidazole 500 mg PO BID × 14 days" },
+      { label: "Inpatient", dose: "Cefotetan 2 g IV q12h OR cefoxitin 2 g IV q6h + doxycycline 100 mg PO/IV q12h  →  PO doxycycline + metronidazole to complete 14 days" },
+      { label: "PCN allergy", dose: "Clindamycin + gentamicin IV" }
+    ],
+    caveat: "Low threshold to treat — missed/delayed diagnosis increases infertility and ectopic pregnancy risk. Treat sexual partners.",
+    pearls: [
+      "Inpatient criteria: pregnancy, failed outpatient therapy, inability to tolerate oral regimen, severe illness, tubo-ovarian abscess, surgical emergency not excluded."
+    ],
+    source: "CDC 2021 STI Treatment Guidelines",
+    tags: ["gu", "pid", "sti"]
+  },
+  {
+    category: "Other",
+    title: "Tuberculosis — Active (drug-susceptible pulmonary)",
+    aka: "TB, active TB",
+    duration: "6 months total (RIPE → RI)",
+    durationNote: "RIPE 2 months, then RI 4 months",
+    regimens: [
+      { label: "Intensive phase", dose: "Rifampin + Isoniazid + Pyrazinamide + Ethambutol × 2 months" },
+      { label: "Continuation phase", dose: "Rifampin + Isoniazid × 4 months (or 7 months if cavitary disease + positive culture at 2 months)" },
+      { label: "Shorter regimen (2022)", dose: "Rifapentine + Moxifloxacin + Isoniazid + Pyrazinamide × 4 months total (adults, non-cavitary, smear-grade specific)" }
+    ],
+    caveat: "Directly Observed Therapy (DOT) strongly recommended. Pyridoxine (B6) 25–50 mg daily to prevent INH neuropathy in at-risk patients. Obtain baseline LFTs; monitor monthly if abnormal or symptomatic.",
+    pearls: [
+      "Latent TB: options include 3HP (INH + rifapentine weekly × 12 wk), 4R (rifampin × 4 mo), or 6–9 mo INH.",
+      "TB meningitis: 9–12 months total, with adjunctive steroids."
+    ],
+    source: "ATS/CDC/IDSA 2016 TB Treatment Guidelines; 2022 shorter regimen update",
+    tags: ["respiratory", "tb", "tuberculosis"]
+  }
+];
+
+// ======== RENDER ========
+const resultsEl = document.getElementById('results');
+const searchInput = document.getElementById('searchInput');
+const countEl = document.getElementById('count');
+const totalEl = document.getElementById('total');
+const entryCountEl = document.getElementById('entryCount');
+const clearBtn = document.getElementById('clearBtn');
+const filtersEl = document.getElementById('filters');
+
+let activeFilter = 'all';
+
+totalEl.textContent = DATA.length;
+entryCountEl.textContent = DATA.length;
+
+const categories = ['all', ...new Set(DATA.map(d => d.category))];
+filtersEl.innerHTML = categories.map(c =>
+  `<button class="filter-chip${c==='all'?' active':''}" data-cat="${c}">${c === 'all' ? 'All categories' : c}</button>`
+).join('');
+
+filtersEl.addEventListener('click', e => {
+  if (e.target.classList.contains('filter-chip')) {
+    activeFilter = e.target.dataset.cat;
+    document.querySelectorAll('.filter-chip').forEach(b => b.classList.toggle('active', b.dataset.cat === activeFilter));
+    render();
+  }
+});
+
+clearBtn.addEventListener('click', () => {
+  searchInput.value = '';
+  activeFilter = 'all';
+  document.querySelectorAll('.filter-chip').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+  render();
+  searchInput.focus();
+});
+
+function renderCard(d) {
+  const regimens = d.regimens.map(r => `<li><strong>${r.label}:</strong> <span class="dose">${r.dose}</span></li>`).join('');
+  const pearls = d.pearls && d.pearls.length ? `
+    <div class="section">
+      <div class="section-label">Clinical pearls</div>
+      <div class="pearls"><ul>${d.pearls.map(p => `<li>${p}</li>`).join('')}</ul></div>
+    </div>` : '';
+
+  return `
+    <div class="card">
+      <div class="card-header">
+        <div class="card-category">${d.category}</div>
+        <div class="card-title">${d.title}</div>
+        ${d.aka ? `<div class="card-aka">aka: ${d.aka}</div>` : ''}
+      </div>
+      <div class="card-body">
+        <div class="duration-block">
+          <div class="duration-label">Recommended duration</div>
+          <div class="duration-value">${d.duration}${d.durationNote ? `<span class="unit"> · ${d.durationNote}</span>` : ''}</div>
+        </div>
+        <div class="section">
+          <div class="section-label">Preferred regimens</div>
+          <ul class="regimen-list">${regimens}</ul>
+        </div>
+        ${d.caveat ? `<div class="caveat"><strong>Caveats & caveats</strong>${d.caveat}</div>` : ''}
+        ${pearls}
+      </div>
+      <div class="card-footer">
+        <div class="source">Source · <strong>${d.source}</strong></div>
+      </div>
+    </div>
+  `;
+}
+
+function render() {
+  const q = searchInput.value.trim().toLowerCase();
+  let filtered = DATA;
+
+  if (activeFilter !== 'all') {
+    filtered = filtered.filter(d => d.category === activeFilter);
+  }
+
+  if (q) {
+    filtered = filtered.filter(d => {
+      const hay = [
+        d.title, d.aka || '', d.category, (d.tags || []).join(' '),
+        d.regimens.map(r => r.label + ' ' + r.dose).join(' '),
+        d.source, d.caveat || '', (d.pearls || []).join(' ')
+      ].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  countEl.textContent = filtered.length;
+
+  if (filtered.length === 0) {
+    resultsEl.innerHTML = `<div class="no-results"><strong>No matches</strong>Try a broader term — pneumonia, bacteremia, cellulitis, meningitis, UTI, osteo, endocarditis</div>`;
+  } else {
+    resultsEl.innerHTML = filtered.map(renderCard).join('');
+  }
+}
+
+searchInput.addEventListener('input', render);
+render();
+</script>
+</body>
+</html>
